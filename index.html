@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mera Gaming Zone</title>
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: #ffffff;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding-top: 50px;
+        }
+        h1 {
+            color: #4ee1a0;
+        }
+        .btn-container {
+            margin-top: 30px;
+        }
+        button {
+            background-color: #e94560;
+            color: white;
+            font-size: 18px;
+            padding: 15px 25px;
+            margin: 10px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        button:active {
+            transform: scale(0.95); /* Button dabne par thoda chhota hoga, asli game jaisa feel aayega */
+        }
+        #result-box {
+            margin-top: 40px;
+            font-size: 22px;
+            font-weight: bold;
+            padding: 15px;
+            background-color: #16213e;
+            display: inline-block;
+            border-radius: 10px;
+            min-width: 250px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Rock ✊ Paper ✋ Scissors ✌️</h1>
+    <p>Apna move chunein aur computer ko harayein:</p>
+    
+    <div class="btn-container">
+        <button onclick="play('Rock')">Rock ✊</button>
+        <button onclick="play('Paper')">Paper ✋</button>
+        <button onclick="play('Scissors')">Scissors ✌️</button>
+    </div>
+
+    <div id="result-box">Game Shuru Karo!</div>
+
+    <script>
+        function play(playerChoice) {
+            // 1. Computer randomly ek move chunega
+            const choices = ['Rock', 'Paper', 'Scissors'];
+            const computerChoice = choices[Math.floor(Math.random() * 3)];
+            
+            let finalResult = "";
+            
+            // 2. Jeet aur haar ka dimaag (Logic)
+            if (playerChoice === computerChoice) {
+                finalResult = `Tie! 🤝 Dono ne ${playerChoice} chuna.`;
+            } else if (
+                (playerChoice === 'Rock' && computerChoice === 'Scissors') ||
+                (playerChoice === 'Paper' && computerChoice === 'Rock') ||
+                (playerChoice === 'Scissors' && computerChoice === 'Paper')
+            ) {
+                finalResult = `Aap Jeet Gaye! 🎉<br>Apka: ${playerChoice} | Computer: ${computerChoice}`;
+            } else {
+                finalResult = `Aap Haar Gaye! 😢<br>Apka: ${playerChoice} | Computer: ${computerChoice}`;
+            }
+            
+            // 3. Screen par text badalna
+            document.getElementById('result-box').innerHTML = finalResult;
+        }
+    </script>
+
+</body>
+</html>
